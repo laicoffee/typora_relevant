@@ -1,0 +1,90 @@
+#write pre.md-fences.cbf-managed {
+  position: relative !important;
+}
+
+.cbf-header {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 8px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  color: var(--text-color, #333);
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 34px;
+  white-space: normal;
+  user-select: none;
+}
+
+.cbf-collapsed > .cbf-header {
+  border-bottom-color: transparent;
+}
+
+.cbf-toggle {
+  display: inline-flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cbf-toggle:hover,
+.cbf-toggle:focus-visible {
+  background: var(--item-hover-bg-color, rgba(127, 127, 127, 0.14));
+  outline: none;
+}
+
+.cbf-caret {
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid currentColor;
+  opacity: 0.7;
+  transform: rotate(90deg);
+  transition: transform 120ms ease;
+}
+
+.cbf-collapsed .cbf-caret {
+  transform: rotate(0deg);
+}
+
+.cbf-title {
+  cursor: pointer;
+  opacity: 0.82;
+}
+
+#write pre.md-fences.cbf-managed.cbf-collapsed > .CodeMirror,
+#write pre.md-fences.cbf-managed.cbf-collapsed > .md-fences-adv-panel {
+  display: none !important;
+}
+
+@media print {
+  .cbf-header {
+    display: none !important;
+  }
+
+  #write pre.md-fences.cbf-managed.cbf-collapsed > .CodeMirror,
+  #write pre.md-fences.cbf-managed.cbf-collapsed > .md-fences-adv-panel {
+    display: block !important;
+  }
+}
+
+.typora-export .cbf-header {
+  display: none !important;
+}
+
+.typora-export #write pre.md-fences.cbf-managed.cbf-collapsed > .CodeMirror,
+.typora-export #write pre.md-fences.cbf-managed.cbf-collapsed > .md-fences-adv-panel {
+  display: block !important;
+}
